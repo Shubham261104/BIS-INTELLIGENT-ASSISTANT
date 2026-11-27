@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { BISLogoMark, IndiaGateWave } from '../components/Icons'
 import { ModulePreviewModal } from '../components/dashboard/StandardDetailModal'
+import AdminStandardsManagement from '../components/standards/AdminStandardsManagement'
 
 export default function AdminDashboard() {
   const { user, logout } = useAuth()
@@ -141,7 +142,7 @@ export default function AdminDashboard() {
                       onClick={() => {
                         setActiveAdminTab(item.id)
                         setMobileMenuOpen(false)
-                        if (item.id !== 'dashboard') {
+                        if (item.id !== 'dashboard' && item.id !== 'manage_standards') {
                           setPreviewModal({
                             name: item.label,
                             badge: 'Admin Tool',
@@ -231,7 +232,7 @@ export default function AdminDashboard() {
                   type="button"
                   onClick={() => {
                     setActiveAdminTab(item.id)
-                    if (item.id !== 'dashboard') {
+                    if (item.id !== 'dashboard' && item.id !== 'manage_standards') {
                       setPreviewModal({
                         name: item.label,
                         badge: 'Admin Tool',
@@ -290,7 +291,11 @@ export default function AdminDashboard() {
         {/* Main Content Area */}
         <main className="flex-1 w-full p-4 sm:p-6 lg:p-8 min-w-0 transition-all overflow-x-hidden">
           <div className="max-w-7xl mx-auto space-y-6">
-            {/* Admin Header Banner */}
+            {activeAdminTab === 'manage_standards' ? (
+              <AdminStandardsManagement />
+            ) : (
+              <>
+                {/* Admin Header Banner */}
             <div className="bg-gradient-to-r from-[#012557] via-[#023E8A] to-[#0077B6] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/30 mb-2">
@@ -478,7 +483,13 @@ export default function AdminDashboard() {
                         <button
                           key={i}
                           type="button"
-                          onClick={() => setPreviewModal({ name: act.label, badge: act.badge })}
+                          onClick={() => {
+                            if (act.label.includes('Standard')) {
+                              setActiveAdminTab('manage_standards')
+                            } else {
+                              setPreviewModal({ name: act.label, badge: act.badge })
+                            }
+                          }}
                           className="w-full p-3 rounded-2xl border border-slate-200/80 hover:border-blue-400 hover:bg-blue-50/40 transition flex items-center justify-between text-left cursor-pointer"
                         >
                           <div className="flex items-center gap-2.5 text-xs font-bold text-slate-800">
@@ -520,8 +531,10 @@ export default function AdminDashboard() {
                 </div>
               </div>
             </div>
-          </div>
-        </main>
+          </>
+        )}
+      </div>
+    </main>
       </div>
 
       <ModulePreviewModal

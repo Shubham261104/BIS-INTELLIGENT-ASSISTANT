@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'apps.core',
     'apps.accounts',
     'apps.dashboard',
+    'apps.standards',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'

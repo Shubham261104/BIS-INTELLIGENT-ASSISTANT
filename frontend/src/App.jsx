@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import MainLayout from './layouts/MainLayout'
 import HomePage from './pages/HomePage'
 import Standards from './pages/Standards'
+import StandardDetails from './pages/StandardDetails'
 import Services from './pages/Services'
 import About from './pages/About'
 import Login from './pages/Login'
@@ -99,6 +100,7 @@ function App() {
           {/* Root route: HomePage before login, Dashboard after login */}
           <Route path="/" element={<RootRoute />} />
           <Route path="/standards" element={<Standards />} />
+          <Route path="/standards/:id" element={<StandardDetails />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
 
