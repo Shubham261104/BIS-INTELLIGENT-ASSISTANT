@@ -16,14 +16,18 @@ function Navbar() {
   const navLinks = isAuthenticated
     ? [
         { label: 'Dashboard', to: '/dashboard' },
+        { label: 'AI Assistant', to: '/chat' },
         { label: 'Standards', to: '/standards' },
         { label: 'Services',  to: '/services' },
+        { label: 'Documents', to: '/documents' },
         { label: 'About',     to: '/about' },
       ]
     : [
         { label: 'Home',      to: '/' },
+        { label: 'AI Assistant', to: '/chat' },
         { label: 'Standards', to: '/standards' },
         { label: 'Services',  to: '/services' },
+        { label: 'Documents', to: '/documents' },
         { label: 'About',     to: '/about' },
       ]
 

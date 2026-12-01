@@ -5,12 +5,20 @@ import HomePage from './pages/HomePage'
 import Standards from './pages/Standards'
 import StandardDetails from './pages/StandardDetails'
 import Services from './pages/Services'
+import ServiceDetails from './pages/ServiceDetails'
+import DocumentLibrary from './pages/DocumentLibrary'
+import DocumentUpload from './pages/DocumentUpload'
+import DocumentDetails from './pages/DocumentDetails'
 import About from './pages/About'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
 import Dashboard from './pages/Dashboard'
 import AdminDashboard from './pages/AdminDashboard'
+import ChatPage from './pages/ChatPage'
+import SavedAnswersPage from './pages/SavedAnswersPage'
+import BISApplicationGuidePage from './pages/BISApplicationGuidePage'
+import RecommendationsPage from './pages/RecommendationsPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 /**
@@ -95,6 +103,44 @@ function App() {
           }
         />
 
+        {/* Full-Screen BIS Intelligent Assistant Chatbot (Step 9 Image Reference Design) */}
+        <Route
+          path="/chat"
+          element={
+            <ProtectedRoute>
+              <ChatPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/assistant"
+          element={<Navigate to="/chat" replace />}
+        />
+        <Route
+          path="/saved-answers"
+          element={
+            <ProtectedRoute>
+              <SavedAnswersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/bis-guide"
+          element={
+            <ProtectedRoute>
+              <BISApplicationGuidePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recommendations"
+          element={
+            <ProtectedRoute>
+              <RecommendationsPage />
+            </ProtectedRoute>
+          }
+        />
+
         {/* Standard Layout Pages with Navbar & Footer */}
         <Route element={<MainLayout />}>
           {/* Root route: HomePage before login, Dashboard after login */}
@@ -102,6 +148,17 @@ function App() {
           <Route path="/standards" element={<Standards />} />
           <Route path="/standards/:id" element={<StandardDetails />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:id" element={<ServiceDetails />} />
+          <Route path="/documents" element={<DocumentLibrary />} />
+          <Route
+            path="/documents/upload"
+            element={
+              <ProtectedRoute>
+                <DocumentUpload />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/documents/:id" element={<DocumentDetails />} />
           <Route path="/about" element={<About />} />
 
           <Route

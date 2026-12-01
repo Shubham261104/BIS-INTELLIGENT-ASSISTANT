@@ -51,6 +51,13 @@ class UserDashboardView(APIView):
         user_conversations_count = ChatConversation.objects.filter(user=user).count()
         total_conversations_count = ChatConversation.objects.count()
         documents_count = DocumentRecord.objects.count()
+        try:
+            from apps.documents.models import Document
+            doc_count = Document.objects.filter(is_active=True).count()
+            if doc_count > 0:
+                documents_count = doc_count
+        except Exception:
+            pass
 
         # Format stats with realistic presentation matching BIS scale
         stats = {
@@ -186,6 +193,16 @@ class AdminDashboardView(APIView):
         processed_documents = DocumentRecord.objects.filter(status='PROCESSED').count()
         failed_documents = DocumentRecord.objects.filter(status='FAILED').count()
         pending_documents = DocumentRecord.objects.filter(status='PENDING').count()
+        try:
+            from apps.documents.models import Document
+            live_docs = Document.objects.filter(is_active=True)
+            if live_docs.exists():
+                total_documents = live_docs.count()
+                processed_documents = live_docs.filter(processing_status='PROCESSED').count()
+                failed_documents = live_docs.filter(processing_status='FAILED').count()
+                pending_documents = live_docs.filter(processing_status__in=['PENDING', 'UPLOADED', 'PROCESSING']).count()
+        except Exception:
+            pass
         total_conversations = ChatConversation.objects.count()
 
         stats = {

@@ -130,17 +130,16 @@ export default function DashboardSidebar({
 }) {
   const mainNav = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, route: '/dashboard' },
-    { id: 'assistant', label: 'AI Assistant', icon: Bot, route: '/assistant' },
+    { id: 'assistant', label: 'AI Assistant', icon: Bot, route: '/chat' },
     { id: 'standards', label: 'Explore Standards', icon: BookOpen, route: '/standards' },
     { id: 'services', label: 'BIS Services', icon: ShieldCheck, route: '/services' },
-    { id: 'guidance', label: 'Certification Guidance', icon: Award, route: '/guidance' },
+    { id: 'guidance', label: 'Certification Guidance', icon: Award, route: '/bis-guide' },
     { id: 'documents', label: 'Document Library', icon: Folder, route: '/documents' },
-    { id: 'history', label: 'Chat History', icon: Clock, route: '/chat-history' },
+    { id: 'history', label: 'Chat History', icon: Clock, route: '/chat' },
   ]
 
   const secondaryNav = [
     { id: 'profile', label: 'My Profile', icon: User, route: '/profile' },
-    { id: 'settings', label: 'Settings', icon: Settings, route: '/settings' },
   ]
 
   return (

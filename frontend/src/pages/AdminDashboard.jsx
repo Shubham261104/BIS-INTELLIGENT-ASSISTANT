@@ -25,6 +25,13 @@ import {
 import { BISLogoMark, IndiaGateWave } from '../components/Icons'
 import { ModulePreviewModal } from '../components/dashboard/StandardDetailModal'
 import AdminStandardsManagement from '../components/standards/AdminStandardsManagement'
+import AdminServicesManagement from '../components/services/AdminServicesManagement'
+import AdminDocumentManagement from '../components/documents/AdminDocumentManagement'
+import EmbeddingManagement from '../components/embeddings/EmbeddingManagement'
+import SemanticSearchTesting from '../components/embeddings/SemanticSearchTesting'
+import AdminChatAnalytics from '../components/chat/AdminChatAnalytics'
+import AIQualityMonitor from '../components/chat/AIQualityMonitor'
+import { Cpu, Sparkles, ShieldCheck } from 'lucide-react'
 
 export default function AdminDashboard() {
   const { user, logout } = useAuth()
@@ -66,9 +73,12 @@ export default function AdminDashboard() {
     { id: 'manage_users', label: 'Manage Users', icon: Users },
     { id: 'manage_documents', label: 'Manage Documents', icon: FileText },
     { id: 'document_processing', label: 'Document Processing', icon: Layers },
+    { id: 'manage_embeddings', label: 'Vector Index & Embeddings', icon: Cpu },
+    { id: 'semantic_search', label: 'Semantic Search Studio', icon: Search },
     { id: 'manage_standards', label: 'Manage Standards', icon: BookOpen },
     { id: 'services_mgmt', label: 'BIS Services Management', icon: Database },
     { id: 'chat_analytics', label: 'Chat Analytics', icon: MessageSquare },
+    { id: 'ai_quality', label: 'AI Quality Monitoring', icon: ShieldCheck },
     { id: 'feedback_mgmt', label: 'Feedback Management', icon: UserCheck },
     { id: 'system_settings', label: 'System Settings', icon: Settings },
   ]
@@ -142,7 +152,12 @@ export default function AdminDashboard() {
                       onClick={() => {
                         setActiveAdminTab(item.id)
                         setMobileMenuOpen(false)
-                        if (item.id !== 'dashboard' && item.id !== 'manage_standards') {
+                        if (
+                          item.id !== 'dashboard' &&
+                          item.id !== 'manage_standards' &&
+                          item.id !== 'services_mgmt' &&
+                          item.id !== 'manage_documents'
+                        ) {
                           setPreviewModal({
                             name: item.label,
                             badge: 'Admin Tool',
@@ -232,7 +247,12 @@ export default function AdminDashboard() {
                   type="button"
                   onClick={() => {
                     setActiveAdminTab(item.id)
-                    if (item.id !== 'dashboard' && item.id !== 'manage_standards') {
+                    if (
+                      item.id !== 'dashboard' &&
+                      item.id !== 'manage_standards' &&
+                      item.id !== 'services_mgmt' &&
+                      item.id !== 'manage_documents'
+                    ) {
                       setPreviewModal({
                         name: item.label,
                         badge: 'Admin Tool',
@@ -293,6 +313,20 @@ export default function AdminDashboard() {
           <div className="max-w-7xl mx-auto space-y-6">
             {activeAdminTab === 'manage_standards' ? (
               <AdminStandardsManagement />
+            ) : activeAdminTab === 'services_mgmt' ? (
+              <AdminServicesManagement />
+            ) : activeAdminTab === 'manage_documents' ? (
+              <AdminDocumentManagement />
+            ) : activeAdminTab === 'manage_embeddings' ? (
+              <EmbeddingManagement />
+            ) : activeAdminTab === 'semantic_search' ? (
+              <SemanticSearchTesting />
+            ) : activeAdminTab === 'chat_analytics' ? (
+              <AdminChatAnalytics />
+            ) : activeAdminTab === 'ai_quality' ? (
+              <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                <AIQualityMonitor />
+              </div>
             ) : (
               <>
                 {/* Admin Header Banner */}

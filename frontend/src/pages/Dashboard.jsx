@@ -44,10 +44,7 @@ export default function Dashboard() {
 
   // Navigation handlers
   const handleAskAI = () => {
-    setPreviewModule({
-      name: 'AI Intelligent Assistant',
-      badge: 'Step 4',
-    })
+    navigate('/chat')
   }
 
   const handleExploreStandards = () => {
@@ -55,7 +52,9 @@ export default function Dashboard() {
   }
 
   const handleQuickAccessNavigate = (item) => {
-    if (item.is_ready) {
+    if (item.title?.includes('Assistant') || item.title?.includes('AI') || item.route === '/chat') {
+      navigate('/chat')
+    } else if (item.is_ready) {
       navigate(item.route)
     } else {
       setPreviewModule({
@@ -74,12 +73,24 @@ export default function Dashboard() {
   const handleSidebarSelectTab = (item) => {
     if (item.id === 'dashboard') {
       // already on dashboard
+    } else if (item.id === 'assistant' || item.route === '/chat' || item.route === '/assistant') {
+      navigate('/chat')
     } else if (item.id === 'standards') {
       navigate('/standards')
-    } else if (item.id === 'services' || item.id === 'guidance') {
+    } else if (item.id === 'services') {
       navigate('/services')
+    } else if (item.id === 'guidance') {
+      navigate('/bis-guide')
+    } else if (item.id === 'documents') {
+      navigate('/documents')
+    } else if (item.id === 'history') {
+      navigate('/chat')
     } else if (item.id === 'profile') {
       navigate('/profile')
+    } else if (item.id === 'settings') {
+      navigate('/profile')
+    } else if (item.route) {
+      navigate(item.route)
     } else {
       setPreviewModule({
         name: item.label,
@@ -111,7 +122,7 @@ export default function Dashboard() {
           <StatisticsCard
             stats={data?.stats}
             onNavigate={(route, title) => {
-              if (route === '/standards' || route === '/services') {
+              if (route === '/standards' || route === '/services' || route === '/documents') {
                 navigate(route)
               } else {
                 setPreviewModule({ name: title, badge: 'Step 4' })
@@ -163,11 +174,9 @@ export default function Dashboard() {
         onClose={() => setSelectedStandard(null)}
         standard={selectedStandard}
         onAskAI={(code) => {
+          const query = `What are the requirements and specifications of ${code}?`
           setSelectedStandard(null)
-          setPreviewModule({
-            name: `AI Analysis for ${code}`,
-            badge: 'Step 4',
-          })
+          navigate('/chat', { state: { autoPrompt: query } })
         }}
       />
 

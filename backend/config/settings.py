@@ -34,6 +34,11 @@ INSTALLED_APPS = [
     'apps.accounts',
     'apps.dashboard',
     'apps.standards',
+    'apps.services',
+    'apps.documents',
+    'apps.embeddings',
+    'apps.chat',
+    'apps.assistant',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
@@ -141,7 +146,21 @@ SIMPLE_JWT = {
 # ─── CORS ─────────────────────────────────────────────────────
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
-    default='http://localhost:5173,http://127.0.0.1:5173',
+    default='http://localhost:5173,http://127.0.0.1:5173,http://localhost:6173,http://127.0.0.1:6173',
 ).split(',')
 
 CORS_ALLOW_CREDENTIALS = True
+
+# ─── File Uploads & Media Storage ──────────────────────────────
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
+
+# ─── Gemini AI & Vector Store ──────────────────────────────────
+GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
+GEMINI_CHAT_MODEL = config('GEMINI_CHAT_MODEL', default='gemini-3.5-flash-lite')
+GEMINI_EMBEDDING_MODEL = config('GEMINI_EMBEDDING_MODEL', default='gemini-embedding-001')
+VECTOR_STORE_DIR = BASE_DIR / config('VECTOR_STORE_DIR', default='vector_store')
+EMBEDDING_VECTOR_DIMENSION = 3072  # gemini-embedding-exp-03-07 output dimension
+
